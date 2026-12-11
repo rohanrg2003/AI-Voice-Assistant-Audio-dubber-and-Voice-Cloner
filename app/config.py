@@ -14,6 +14,8 @@ def _flag(name: str, default: bool = False) -> bool:
 # Hugging Face (speech-to-text + LLM)
 HF_API_KEY = os.getenv("HF_API_KEY")
 STT_MODEL = os.getenv("STT_MODEL", "openai/whisper-large-v3")
+# Auto-routing can pick a provider with no speech-to-text, so pin one.
+STT_PROVIDER = os.getenv("STT_PROVIDER", "hf-inference")
 LLM_MODEL = os.getenv("LLM_MODEL", "Qwen/Qwen2.5-72B-Instruct")
 LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "400"))
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.6"))
