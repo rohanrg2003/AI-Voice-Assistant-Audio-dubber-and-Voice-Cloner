@@ -3,7 +3,7 @@
 Talk to an AI assistant in Kannada. Record or upload your voice (or type), and it
 replies in Kannada text and speech, optionally in your own cloned voice.
 
-**Pipeline:** voice → Whisper large-v3 speech-to-text (Groq) → Llama 3.3 70B (Groq)
+**Pipeline:** voice → Whisper large-v3 speech-to-text (Groq) → GPT-OSS 120B (Groq)
 → text-to-speech (gTTS, or an ElevenLabs cloned voice).
 
 Everything in the default setup is free: Groq has a free tier (no card needed) and gTTS

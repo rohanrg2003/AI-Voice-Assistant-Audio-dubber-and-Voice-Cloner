@@ -15,7 +15,11 @@ def _flag(name: str, default: bool = False) -> bool:
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
 STT_MODEL = os.getenv("STT_MODEL", "whisper-large-v3")
 STT_LANGUAGE = os.getenv("STT_LANGUAGE", "kn")  # empty = auto-detect
-LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
+LLM_MODEL = os.getenv("LLM_MODEL", "openai/gpt-oss-120b")
+# Used if the main model is retired or unavailable (Groq retires models often).
+LLM_FALLBACK_MODEL = os.getenv("LLM_FALLBACK_MODEL", "qwen/qwen3.8-27b")
+# How much the model "thinks" before answering; low keeps voice replies fast.
+LLM_REASONING_EFFORT = os.getenv("LLM_REASONING_EFFORT", "low")
 LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "400"))
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.6"))
 
