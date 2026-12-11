@@ -1,0 +1,4 @@
+# Only for scripts/speaker_seperation.py (large: installs PyTorch). Also needs ffmpeg on PATH.
+pyannote.audio>=3.1,<4
+pydub>=0.25
+python-dotenv>=1.0

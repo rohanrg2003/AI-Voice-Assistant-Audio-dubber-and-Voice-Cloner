@@ -11,3 +11,11 @@ __pycache__/
 # OS files
 .DS_Store
 Thumbs.db
+.venv/
+
+# Streamlit secrets
+.streamlit/secrets.toml
+
+# Audio you record or generate (keep the folders, not the files)
+data/**/*.wav
+data/**/*.mp3

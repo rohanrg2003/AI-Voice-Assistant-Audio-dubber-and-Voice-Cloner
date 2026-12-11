@@ -1,35 +1,29 @@
+"""Text-to-speech in your cloned voice, via ElevenLabs.
 
+Enable with USE_CLONED_VOICE=true, ELEVEN_API_KEY and ELEVEN_VOICE_ID in .env.
+"""
 
 import requests
-import os
-import tempfile
 
-ELEVEN_API_KEY = os.getenv("ELEVEN_API_KEY")
-VOICE_ID = "PASTE_VOICE_ID_HERE"  # will fill later
+from app.config import ELEVEN_API_KEY, ELEVEN_VOICE_ID, REQUEST_TIMEOUT
 
-def text_to_speech_cloned(text):
-    url = f"https://api.elevenlabs.io/v1/text-to-speech/{VOICE_ID}"
+_session = requests.Session()  # reuses the connection between replies
 
-    headers = {
-        "xi-api-key": ELEVEN_API_KEY,
-        "Content-Type": "application/json"
-    }
 
-    payload = {
-        "text": text,
-        "model_id": "eleven_multilingual_v2",
-        "voice_settings": {
-            "stability": 0.45,
-            "similarity_boost": 0.75
-        }
-    }
+def text_to_speech_cloned(text: str) -> bytes:
+    """Returns MP3 bytes."""
+    if not (ELEVEN_API_KEY and ELEVEN_VOICE_ID):
+        raise RuntimeError("Set ELEVEN_API_KEY and ELEVEN_VOICE_ID to use the cloned voice.")
 
-    response = requests.post(url, headers=headers, json=payload)
+    response = _session.post(
+        f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVEN_VOICE_ID}",
+        headers={"xi-api-key": ELEVEN_API_KEY, "Accept": "audio/mpeg"},
+        json={
+            "text": text,
+            "model_id": "eleven_multilingual_v2",
+            "voice_settings": {"stability": 0.45, "similarity_boost": 0.75},
+        },
+        timeout=REQUEST_TIMEOUT,
+    )
     response.raise_for_status()
-
-    tmp = tempfile.NamedTemporaryFile(delete=False, suffix=".mp3")
-    with open(tmp.name, "wb") as f:
-        f.write(response.content)
-
-    return tmp.name
-USE_CLONED_VOICE = False
+    return response.content

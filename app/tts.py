@@ -1,20 +1,26 @@
-import requests
-import os
+"""Text-to-speech. Uses gTTS by default, or the ElevenLabs cloned voice when enabled."""
 
-HF_API_KEY = os.getenv("HF_API_KEY")
-WHISPER_MODEL = "openai/whisper-small"
+import logging
+from io import BytesIO
 
-API_URL = f"https://api-inference.huggingface.co/models/{WHISPER_MODEL}"
-HEADERS = {"Authorization": f"Bearer {HF_API_KEY}"}
+from gtts import gTTS
 
-def speech_to_text(audio_file):
-    audio_bytes = audio_file.read()
+from app.config import ELEVEN_VOICE_ID, TTS_LANG, USE_CLONED_VOICE
 
-    response = requests.post(
-        API_URL,
-        headers=HEADERS,
-        data=audio_bytes
-    )
 
-    response.raise_for_status()
-    return response.json()["text"]
+def _gtts(text: str) -> bytes:
+    buf = BytesIO()  # in memory: no temp files left on disk
+    gTTS(text=text, lang=TTS_LANG).write_to_fp(buf)
+    return buf.getvalue()
+
+
+def text_to_speech(text: str) -> bytes:
+    """Returns MP3 bytes."""
+    if USE_CLONED_VOICE and ELEVEN_VOICE_ID:
+        from app.tts_cloned import text_to_speech_cloned
+
+        try:
+            return text_to_speech_cloned(text)
+        except Exception as exc:  # fall back to gTTS so the user still hears a reply
+            logging.warning("Cloned voice failed, using gTTS instead: %s", exc)
+    return _gtts(text)
