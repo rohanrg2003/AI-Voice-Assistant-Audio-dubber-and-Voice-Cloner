@@ -1,0 +1,200 @@
+:root {
+  --night-1: #140d22;
+  --night-2: #241532;
+  --night-3: #3a1f3d;
+  --glow: #ffcf9e;
+  --glow-2: #ff9a7a;
+  --text: #f6ece4;
+  --muted: rgba(246, 236, 228, 0.62);
+  --faint: rgba(246, 236, 228, 0.35);
+  --card: rgba(255, 255, 255, 0.055);
+  --card-line: rgba(255, 255, 255, 0.1);
+  --accent: #ffb98a;
+  --sans: "Noto Sans Kannada", system-ui, sans-serif;
+  --serif: "Noto Serif Kannada", Georgia, serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html { background-color: var(--night-1); }
+
+html, body {
+  margin: 0;
+  min-height: 100%;
+  color: var(--text);
+  font-family: var(--sans);
+  background: radial-gradient(120% 90% at 50% 100%, var(--night-3) 0%, var(--night-2) 45%, var(--night-1) 100%) fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+#sky {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ------------------------------------------------------------------ stage */
+
+.stage {
+  position: relative;
+  min-height: 100svh;
+  display: grid;
+  grid-template-rows: auto auto auto 1fr;
+  justify-items: center;
+  align-content: center;
+  gap: 0.4rem;
+  padding: 3rem 1.25rem 7rem;
+  text-align: center;
+}
+
+.title h1 {
+  margin: 0;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  text-shadow: 0 0 30px rgba(255, 190, 140, 0.35);
+}
+
+.chip {
+  margin: 0.6rem auto 0;
+  display: inline-block;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  background: var(--card);
+  border: 1px solid var(--card-line);
+}
+.chip a { color: var(--accent); }
+
+.orb {
+  position: relative;
+  width: min(68vw, 340px);
+  aspect-ratio: 1;
+  margin: 1.2rem 0 0.4rem;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+  outline-offset: 8px;
+}
+.orb canvas {
+  position: absolute;
+  inset: -25%;
+  width: 150%;
+  height: 150%;
+}
+.orb:focus-visible { outline: 2px solid rgba(255, 207, 158, 0.6); }
+
+.status {
+  min-height: 1.6em;
+  margin: 0.2rem 0 0;
+  font-size: 1.05rem;
+  font-weight: 300;
+  color: var(--muted);
+  letter-spacing: 0.02em;
+  transition: opacity 0.4s;
+}
+
+.captions {
+  width: min(92vw, 640px);
+  align-self: start;
+  margin-top: 1.2rem;
+}
+.heard, .reply {
+  margin: 0.4rem 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.heard {
+  font-size: 0.98rem;
+  color: var(--faint);
+  font-weight: 300;
+}
+.reply {
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 2.6vw, 1.4rem);
+  line-height: 1.7;
+  color: var(--text);
+}
+.heard:empty, .reply:empty { opacity: 0; transform: translateY(6px); }
+
+/* ------------------------------------------------------------------ corner controls */
+
+.corner {
+  position: fixed;
+  right: 1.1rem;
+  bottom: 1.1rem;
+  display: flex;
+  gap: 0.6rem;
+}
+.icon {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  border: 1px solid var(--card-line);
+  background: var(--card);
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+}
+.icon:hover { color: var(--text); background: rgba(255, 255, 255, 0.1); }
+.icon svg {
+  width: 1.25rem;
+  height: 1.25rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.type-form {
+  position: fixed;
+  left: 50%;
+  bottom: 1.1rem;
+  transform: translateX(-50%);
+  width: min(92vw, 560px);
+  display: flex;
+  gap: 0.5rem;
+  padding: 0.4rem;
+  border-radius: 999px;
+  background: rgba(20, 13, 34, 0.75);
+  border: 1px solid var(--card-line);
+  backdrop-filter: blur(12px);
+}
+.type-form input {
+  flex: 1;
+  min-width: 0;
+  padding: 0.7rem 1rem;
+  border: 0;
+  background: transparent;
+  color: var(--text);
+  font: inherit;
+  font-size: 1rem;
+  outline: none;
+}
+.type-form button {
+  width: 2.6rem;
+  border: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--glow), var(--glow-2));
+  color: #2a1726;
+  font-size: 1rem;
+  cursor: pointer;
+}
+@media (max-width: 640px) {
+  .type-form { bottom: 4.4rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { transition: none !important; }
+}

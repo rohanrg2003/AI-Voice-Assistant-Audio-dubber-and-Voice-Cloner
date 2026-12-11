@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="kn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#140d22">
+  <title>ಸೆಟಪ್ · ಅಮ್ಮನ ಧ್ವನಿ</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@300;400;500;600&family=Noto+Serif+Kannada:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="stylesheet" href="/static/setup.css">
+</head>
+<body class="setup">
+  <main class="wrap">
+    <header class="top">
+      <a class="back" href="/">← ಅಮ್ಮನ ಬಳಿ ಹಿಂತಿರುಗಿ</a>
+      <h1>ಅಮ್ಮನ ಧ್ವನಿ ಸೆಟಪ್</h1>
+      <p class="lead">Set up Amma's voice in four steps. Everything stays on this computer.</p>
+    </header>
+
+    <!-- 1. recording -->
+    <section class="card" id="step1">
+      <h2><span class="n">1</span> ಧ್ವನಿ ಸಂದೇಶ · Voice note</h2>
+      <p class="hint">A recording where Amma speaks. If other people talk in it too, it will be split by speaker.</p>
+      <p id="sourceInfo" class="info"></p>
+      <div class="row">
+        <label class="file">
+          <input id="fileInput" type="file" accept="audio/*,.amr,.opus,.m4a">
+          <span>Choose a different recording…</span>
+        </label>
+        <label class="inline">People talking
+          <select id="nSpeakers"><option>2</option><option>3</option><option>4</option></select>
+        </label>
+        <button id="splitBtn" class="primary">Split voices</button>
+      </div>
+      <p id="splitStatus" class="status-line"></p>
+    </section>
+
+    <!-- 2. who is who -->
+    <section class="card" id="step2" hidden>
+      <h2><span class="n">2</span> ಯಾರು ಯಾರು? · Who is who?</h2>
+      <p class="hint">Listen to each speaker. Under Amma's voice, pick the short clip where she sounds most like herself, clear and with no one else talking, and press <b>This is Amma</b>.</p>
+      <label class="check"><input id="enhanceBox" type="checkbox" checked> Also make a clearer version (restores the sound lost on the phone line; takes about a minute)</label>
+      <div id="speakers" class="speakers"></div>
+      <p id="chooseStatus" class="status-line"></p>
+    </section>
+
+    <!-- 3. voice -->
+    <section class="card" id="step3" hidden>
+      <h2><span class="n">3</span> ಅಮ್ಮನ ಧ್ವನಿ · Amma's voice</h2>
+      <p id="voiceInfo" class="info"></p>
+      <div class="variants" id="variants">
+        <button class="variant" data-variant="enhanced">
+          <strong>ಸ್ಪಷ್ಟ · Clear</strong><span>enhanced, full sound</span>
+        </button>
+        <button class="variant" data-variant="plain">
+          <strong>ಮೂಲ · Original</strong><span>exactly like the phone recording</span>
+        </button>
+      </div>
+      <label class="field">Hear Amma say:
+        <textarea id="previewText" rows="2">ನಮಸ್ಕಾರ ಪುಟ್ಟಿ, ಊಟ ಆಯ್ತಾ? ಇವತ್ತು ದಿನ ಹೇಗಿತ್ತು?</textarea>
+      </label>
+      <div class="row">
+        <button id="previewBtn" class="primary">▶ Listen</button>
+        <span id="previewStatus" class="status-line"></span>
+      </div>
+      <details class="advanced">
+        <summary>Advanced: words spoken in the reference clip</summary>
+        <p class="hint">The voice copies best when this is exactly what Amma says in the clip. It was written down automatically and may be wrong. Correct it in Kannada if you can.</p>
+        <audio id="refAudio" controls preload="none"></audio>
+        <textarea id="refText" rows="3"></textarea>
+        <button id="refSave">Save words</button>
+      </details>
+    </section>
+
+    <!-- 4. about -->
+    <section class="card" id="step4">
+      <h2><span class="n">4</span> ಅಮ್ಮನ ಬಗ್ಗೆ · About Amma</h2>
+      <p class="hint">Optional, but it makes the replies feel like her. Kannada or English is fine.</p>
+      <form id="profileForm" class="grid">
+        <label class="field">Name shown on screen
+          <input name="speaker_name" placeholder="ಅಮ್ಮ">
+        </label>
+        <label class="field">What Amma called her daughter
+          <input name="child_name" placeholder="e.g. ಪುಟ್ಟಿ, ಚಿನ್ನ, her name">
+        </label>
+        <label class="field wide">How Amma spoke
+          <input name="dialect" placeholder="e.g. Mysuru Kannada, mixed some English words, spoke softly">
+        </label>
+        <label class="field wide">About Amma: what she loved, things she always said
+          <textarea name="about" rows="4" placeholder="e.g. always asked if she had eaten; loved jasmine and Dr. Rajkumar songs; said ‘ಎಲ್ಲಾ ಸರಿ ಹೋಗುತ್ತೆ’ (everything will be fine)"></textarea>
+        </label>
+        <div class="row wide">
+          <button class="primary" type="submit">Save</button>
+          <span id="profileStatus" class="status-line"></span>
+        </div>
+      </form>
+    </section>
+
+    <footer class="done">
+      <a class="primary big" href="/">ಅಮ್ಮನ ಜೊತೆ ಮಾತಾಡು →</a>
+    </footer>
+  </main>
+  <script src="/static/setup.js" type="module"></script>
+</body>
+</html>

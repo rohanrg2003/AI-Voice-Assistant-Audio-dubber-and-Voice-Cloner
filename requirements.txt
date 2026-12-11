@@ -1,4 +1,45 @@
-streamlit>=1.40
-gtts>=2.5
+# Web app
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
 requests>=2.31
 python-dotenv>=1.0
+gtts>=2.5
+pydantic>=2
+
+# Speaker splitting (free, local)
+silero-vad>=5.1
+speechbrain>=1.0
+scikit-learn>=1.4
+soundfile>=0.12
+numpy>=1.26
+
+# Voice cloning: IndicF5 (free, local GPU). Install GPU PyTorch first:
+#   pip install torch torchaudio --index-url https://download.pytorch.org/whl/cu128
+huggingface_hub>=0.28
+safetensors>=0.4
+transformers>=4.49
+vocos
+ema_pytorch
+x_transformers
+torchdiffeq
+jieba
+pypinyin
+librosa
+pydub
+audioop-lts; python_version >= "3.13"
+accelerate
+datasets
+wandb
+matplotlib
+tqdm
+
+# Voice enhancement (scripts/enhance_voice.py). Install resemble-enhance WITHOUT its
+# outdated pins:  pip install resemble-enhance --no-deps
+omegaconf
+resampy
+rich
+tabulate
+celluloid
+ptflops
+scipy

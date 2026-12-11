@@ -16,6 +16,7 @@ Thumbs.db
 # Streamlit secrets
 .streamlit/secrets.toml
 
-# Audio you record or generate (keep the folders, not the files)
-data/**/*.wav
-data/**/*.mp3
+# Private audio and voice data: never commit (keep only the folders)
+data/**
+!data/*/
+!data/**/.gitkeep

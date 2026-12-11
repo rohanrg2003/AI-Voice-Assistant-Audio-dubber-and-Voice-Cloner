@@ -4,12 +4,17 @@ import os
 
 from dotenv import load_dotenv
 
-load_dotenv()
+load_dotenv(override=True)  # the project .env wins over system variables
 
 
 def _flag(name: str, default: bool = False) -> bool:
     return os.getenv(name, str(default)).strip().lower() in {"1", "true", "yes", "on"}
 
+
+# Hugging Face: free, only used to download the voice models
+HF_API_KEY = os.getenv("HF_API_KEY")
+if HF_API_KEY:
+    os.environ.setdefault("HF_TOKEN", HF_API_KEY)  # used by huggingface_hub downloads
 
 # Groq, free tier (speech-to-text + LLM): https://console.groq.com/keys
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")

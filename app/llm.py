@@ -20,9 +20,9 @@ SYSTEM_PROMPT = (
 )
 
 
-def get_llm_response(history: list[dict]) -> str:
+def get_llm_response(history: list[dict], system_prompt: str = SYSTEM_PROMPT) -> str:
     """`history` must already end with the latest user message."""
-    messages = [{"role": "system", "content": SYSTEM_PROMPT}, *recent_messages(history)]
+    messages = [{"role": "system", "content": system_prompt}, *recent_messages(history)]
     try:
         return _complete(LLM_MODEL, messages, LLM_REASONING_EFFORT)
     except RuntimeError as exc:
