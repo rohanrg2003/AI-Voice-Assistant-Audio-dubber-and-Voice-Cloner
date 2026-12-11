@@ -1,5 +1,4 @@
 streamlit>=1.40
-huggingface_hub>=0.28
 gtts>=2.5
 requests>=2.31
 python-dotenv>=1.0

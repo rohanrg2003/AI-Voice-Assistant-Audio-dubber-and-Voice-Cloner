@@ -1,7 +1,7 @@
-"""Generates the assistant's reply with a Hugging Face chat model."""
+"""Generates the assistant's reply with a chat model on Groq (free tier)."""
 
 from app.config import LLM_MAX_TOKENS, LLM_MODEL, LLM_TEMPERATURE
-from app.hf_client import get_client
+from app.groq_client import post
 from app.memory import recent_messages
 
 SYSTEM_PROMPT = (
@@ -15,10 +15,13 @@ SYSTEM_PROMPT = (
 def get_llm_response(history: list[dict]) -> str:
     """`history` must already end with the latest user message."""
     messages = [{"role": "system", "content": SYSTEM_PROMPT}, *recent_messages(history)]
-    response = get_client().chat_completion(
-        messages=messages,
-        model=LLM_MODEL,
-        max_tokens=LLM_MAX_TOKENS,
-        temperature=LLM_TEMPERATURE,
+    result = post(
+        "/chat/completions",
+        json={
+            "model": LLM_MODEL,
+            "messages": messages,
+            "max_tokens": LLM_MAX_TOKENS,
+            "temperature": LLM_TEMPERATURE,
+        },
     )
-    return response.choices[0].message.content.strip()
+    return result["choices"][0]["message"]["content"].strip()

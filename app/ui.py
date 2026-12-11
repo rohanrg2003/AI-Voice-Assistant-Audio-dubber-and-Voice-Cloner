@@ -4,7 +4,7 @@ import hashlib
 
 import streamlit as st
 
-from app.config import HF_API_KEY, USE_CLONED_VOICE
+from app.config import GROQ_API_KEY, USE_CLONED_VOICE
 from app.llm import get_llm_response
 from app.memory import add_assistant_message, add_user_message, clear_memory, init_memory
 from app.stt import speech_to_text
@@ -69,8 +69,11 @@ def run() -> None:
             st.session_state.processed_audio.clear()
             st.rerun()
 
-    if not HF_API_KEY:
-        st.error("HF_API_KEY is not set. Add it to a .env file in the project folder.")
+    if not GROQ_API_KEY:
+        st.error(
+            "GROQ_API_KEY is not set. Get a free key at https://console.groq.com/keys "
+            "and add it to a .env file in the project folder."
+        )
         st.stop()
 
     _render_history()

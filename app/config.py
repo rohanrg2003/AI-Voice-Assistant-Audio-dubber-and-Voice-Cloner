@@ -11,12 +11,11 @@ def _flag(name: str, default: bool = False) -> bool:
     return os.getenv(name, str(default)).strip().lower() in {"1", "true", "yes", "on"}
 
 
-# Hugging Face (speech-to-text + LLM)
-HF_API_KEY = os.getenv("HF_API_KEY")
-STT_MODEL = os.getenv("STT_MODEL", "openai/whisper-large-v3")
-# Auto-routing can pick a provider with no speech-to-text, so pin one.
-STT_PROVIDER = os.getenv("STT_PROVIDER", "hf-inference")
-LLM_MODEL = os.getenv("LLM_MODEL", "Qwen/Qwen2.5-72B-Instruct")
+# Groq, free tier (speech-to-text + LLM): https://console.groq.com/keys
+GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+STT_MODEL = os.getenv("STT_MODEL", "whisper-large-v3")
+STT_LANGUAGE = os.getenv("STT_LANGUAGE", "kn")  # empty = auto-detect
+LLM_MODEL = os.getenv("LLM_MODEL", "llama-3.3-70b-versatile")
 LLM_MAX_TOKENS = int(os.getenv("LLM_MAX_TOKENS", "400"))
 LLM_TEMPERATURE = float(os.getenv("LLM_TEMPERATURE", "0.6"))
 
